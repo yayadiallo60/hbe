@@ -1,38 +1,390 @@
-.App {
-  text-align: center;
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f0f2f5; /* Lighter, subtle background */
+    color: #333;
+    line-height: 1.6;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Header */
+header {
+    background-color: #0d1a26; /* Darker, sophisticated blue/grey */
+    color: #fff;
+    padding: 15px 0;
+    border-bottom: 5px solid #b8860b; /* Darker gold accent */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+header h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 2.5em;
+    color: #b8860b; /* Darker gold */
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    text-align: center;
+}
+
+header nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    color: #b8860b; /* Darker gold on hover */
+}
+
+/* Hero Section */
+#hero {
+    background: url('./img/airport_vip.png') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 150px 0;
+    position: relative;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); /* Slightly darker overlay for better contrast */
+}
+
+#hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+#hero h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    color: #b8860b; /* Darker gold */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+#hero p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #b8860b; /* Darker gold */
+    color: #ffffff; /* White text on buttons for better contrast */
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: 2px solid #b8860b;
+}
+
+.btn:hover {
+    background-color: #d4af37; /* Original gold on hover for a subtle change */
+    transform: translateY(-3px);
+    border-color: #d4af37;
+}
+
+/* General Section Styling */
+.section-padded {
+    padding: 80px 0;
+}
+
+.section-padded h3 {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 50px;
+    color: #0d1a26; /* Darker blue/grey */
+    position: relative;
+}
+
+.section-padded h3::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #b8860b; /* Darker gold */
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.bg-light {
+    background-color: #e6e8eb; /* Slightly darker light background */
+}
+
+/* Services Section */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.service-item {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0; /* Lighter border */
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Lighter shadow on hover */
+}
+
+.service-item img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #b8860b; /* Darker gold border */
+    padding: 5px;
+}
+
+.service-item h4 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #0d1a26; /* Darker blue/grey */
+}
+
+.service-item p {
+    color: #555;
+}
+
+/* About Section */
+#about p {
+    font-size: 1.1em;
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* Contact Section */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #0d1a26; /* Darker blue/grey */
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: calc(100% - 22px); /* Account for padding and border */
+    padding: 12px;
+    border: 1px solid #ccc; /* Lighter border */
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group textarea:focus {
+    border-color: #b8860b; /* Darker gold on focus */
+    outline: none;
+}
+
+.contact-form .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    border: none;
+    cursor: pointer;
+    background-color: #b8860b; /* Darker gold */
+    color: #ffffff; /* White text */
+}
+
+.contact-form .btn:hover {
+    background-color: #d4af37; /* Original gold on hover */
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.contact-info a {
+    color: #b8860b; /* Darker gold */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: #0d1a26; /* Darker blue/grey */
+    color: #fff;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+    border-top: 5px solid #b8860b; /* Darker gold */
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Snackbar */
+.snackbar-success {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #43a047;
+  color: #fff;
+  padding: 16px 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-weight: bold;
+  font-size: 1.1em;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 16px;
 }
 
-.App-link {
-  color: #61dafb;
+.snackbar-error {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d32f2f;
+  color: #fff;
+  padding: 16px 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-weight: bold;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    header nav ul li {
+        margin: 0 8px;
+    }
+
+    #hero h2 {
+        font-size: 2.5em;
+    }
+
+    .section-padded {
+        padding: 60px 0;
+    }
+
+    .section-padded h3 {
+        font-size: 2.2em;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-item {
+        margin-bottom: 20px;
+    }
+
+    .contact-form {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    header nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    #hero {
+        padding: 100px 0;
+    }
+
+    #hero h2 {
+        font-size: 1.8em;
+    }
+
+    #hero p {
+        font-size: 1em;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 0.9em;
+    }
+
+    .section-padded h3 {
+        font-size: 1.8em;
+    }
+
+    .service-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .service-item h4 {
+        font-size: 1.3em;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
 }
