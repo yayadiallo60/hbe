@@ -255,7 +255,7 @@ function App() {
 
       <footer>
         <div className="container">
-          <p>&copy; 2024 Conciergerie Luxe. Tous droits réservés.</p>
+          <p>&copy; 2024 ConcIergerie Luxe. Tous droits réservés.</p>
         </div>
       </footer>
       {snackbarOpen && (
