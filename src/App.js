@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./App.css";
 
+// fonction snackbar
+
 function Snackbar({ message, onClose, type }) {
   return (
     <div className={type === "error" ? "snackbar-error" : "snackbar-success"}>
